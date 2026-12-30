@@ -1,6 +1,6 @@
 export const PROFILE = {
   name: "Akshay Wadhi",
-  email: "akshaywadhi.dev@gmail.com",
+  email: "akshaywadhi.cs@gmail.com",
   phone: "+91 97665 75145",
   linkedin: "https://www.linkedin.com/in/akshaywadhi/",
   github: "https://github.com/akshaywadhi",

@@ -37,7 +37,7 @@ function Lightbox({ items, index, onClose, onMove, phone }) {
       {item && (
         <div className="lb-inner">
           <div className={`lb-img${phone ? " is-phone" : ""}`}>
-            <img src={item.src} alt={item.alt} width={item.w} height={item.h} />
+            <LoadingImg key={item.src} src={item.src} alt={item.alt} width={item.w} height={item.h} />
           </div>
           <div className="lb-bar">
             <p>
@@ -71,10 +71,25 @@ function useViewer(items) {
   return { index, open: setIndex, close: () => setIndex(null), move };
 }
 
+/** An image that shows a shimmer and spinner until it has loaded. */
+export function LoadingImg({ wrapClass = "", ...img }) {
+  const [loaded, setLoaded] = useState(false);
+  const ref = useRef(null);
+  // Cached images can finish before React attaches onLoad.
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true);
+  }, []);
+  return (
+    <span className={`img-wrap ${wrapClass}${loaded ? "" : " is-loading"}`}>
+      <img ref={ref} {...img} onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />
+    </span>
+  );
+}
+
 function Shot({ item, onOpen, eager }) {
   return (
     <button type="button" className="shot-btn" onClick={onOpen} aria-label={`Enlarge: ${item.caption}`}>
-      <img
+      <LoadingImg
         src={item.src}
         alt={item.alt}
         width={item.w}

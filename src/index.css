@@ -838,6 +838,7 @@ h1, h2, h3, h4, p, figure, ol, ul, dl, dd { margin: 0; }
   background: var(--bg-2);
 }
 .copyrow span { font-family: var(--mono); font-size: 14px; user-select: all; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 420px) { .copyrow span { font-size: 12.5px; } }
 .copy {
   font: inherit;
   font-size: 13px;
@@ -884,7 +885,49 @@ textarea.input { min-height: 130px; resize: vertical; }
 }
 .opt[aria-pressed="true"] { border-color: var(--violet); background: var(--violet-soft); color: var(--fg); }
 .err { color: #ff9b9b; font-size: 14px; min-height: 1.4em; }
-.ok-msg { color: var(--ok); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn:disabled { cursor: progress; opacity: 0.8; transform: none; }
+.input:disabled { opacity: 0.6; }
+.notice { color: var(--fg-2); font-size: 15px; }
+.hint { color: var(--muted); font-size: 14px; }
+.sent { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; color: var(--fg-2); }
+.sent-mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(123, 224, 165, 0.14); color: var(--ok); font-weight: 700; }
+.sent b { color: var(--fg); overflow-wrap: anywhere; }
+
+/* loading states */
+.spinner {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.is-loading {
+  position: relative;
+  background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.is-loading img { opacity: 0; }
+.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+.img-wrap { display: block; }
+.img-wrap img { transition: opacity 0.35s ease; }
+.lb-img.is-phone .img-wrap { display: flex; justify-content: center; }
 .brief {
   white-space: pre-wrap;
   font-family: var(--mono);
@@ -1019,4 +1062,7 @@ textarea.input { min-height: 130px; resize: vertical; }
   *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .ticker-track { animation: none; }
   .conn::after { display: none; }
+  /* A loading indicator is information, so it keeps turning, just slower. */
+  .spinner,
+  .is-loading::after { animation: spin 1.6s linear infinite !important; }
 }
